@@ -23,6 +23,16 @@ app.use(express.static("public"));
 
 
 /* =========================
+   CEK API KEY
+========================= */
+
+if (!process.env.GEMINI_API_KEY) {
+    console.error("GEMINI_API_KEY belum ditemukan di file .env");
+    process.exit(1);
+}
+
+
+/* =========================
    GEMINI AI
 ========================= */
 
@@ -64,7 +74,6 @@ app.post(
                     file.mimetype
                 );
 
-
                 const uploadedFile =
                     await ai.files.upload({
 
@@ -76,7 +85,6 @@ app.post(
                         }
 
                     });
-
 
                 contents = createUserContent([
 
@@ -105,6 +113,7 @@ Kamu adalah AI Study Assistant yang membantu siswa belajar.
 Gunakan Bahasa Indonesia yang santai, ramah, dan natural.
 
 Gaya bicaramu:
+
 - Gunakan bahasa yang mudah dipahami siswa.
 - Jangan terlalu formal atau kaku.
 - Gunakan kata "kamu", bukan "Anda".
@@ -156,56 +165,22 @@ ${message || "Tidak ada pertanyaan."}
 
 
             /* =========================
-               CEK RESPONSE
-            ========================= */
-
-            if (
-                !response ||
-                !response.candidates ||
-                response.candidates.length === 0
-            ) {
-
-                return res.status(500).json({
-
-                    error:
-                        "AI tidak memberikan respons."
-
-                });
-
-            }
-
-
-            const parts =
-                response.candidates[0].content?.parts;
-
-
-            if (
-                !parts ||
-                parts.length === 0
-            ) {
-
-                return res.status(500).json({
-
-                    error:
-                        "AI tidak memberikan isi jawaban."
-
-                });
-
-            }
-
-
-            /* =========================
-               GABUNG JAWABAN
+               AMBIL JAWABAN
             ========================= */
 
             const reply =
-                parts
-                    .map(part => part.text || "")
+                response?.candidates?.[0]?.content?.parts
+                    ?.map(part => part.text || "")
                     .join("")
                     .trim();
 
 
             if (!reply) {
+
+                console.error(
+                    "Response Gemini tidak memiliki jawaban:",
+                    response
+                );
 
                 return res.status(500).json({
 
@@ -233,7 +208,6 @@ ${message || "Tidak ada pertanyaan."}
 
             });
 
-
         }
 
 
@@ -249,7 +223,9 @@ ${message || "Tidak ada pertanyaan."}
             );
 
 
-            /* QUOTA */
+            /* =========================
+               QUOTA
+            ========================= */
 
             if (error.status === 429) {
 
@@ -263,35 +239,44 @@ ${message || "Tidak ada pertanyaan."}
             }
 
 
-            /* MODEL TIDAK DITEMUKAN */
+            /* =========================
+               MODEL
+            ========================= */
 
             if (error.status === 404) {
 
                 return res.status(404).json({
 
                     error:
-                        "Model Gemini yang digunakan tidak tersedia untuk API key ini."
+                        "Model Gemini yang digunakan tidak tersedia atau tidak dapat digunakan oleh API key ini."
 
                 });
 
             }
 
 
-            /* API KEY */
+            /* =========================
+               AUTHENTICATION
+            ========================= */
 
-            if (error.status === 401 || error.status === 403) {
+            if (
+                error.status === 401 ||
+                error.status === 403
+            ) {
 
                 return res.status(error.status).json({
 
                     error:
-                        "API key Gemini tidak valid atau tidak memiliki akses ke model tersebut."
+                        "API key Gemini tidak valid atau tidak memiliki akses. Periksa GEMINI_API_KEY pada file .env."
 
                 });
 
             }
 
 
-            /* ERROR LAIN */
+            /* =========================
+               ERROR LAIN
+            ========================= */
 
             return res.status(500).json({
 
@@ -312,7 +297,6 @@ ${message || "Tidak ada pertanyaan."}
 
 const PORT =
     process.env.PORT || 3000;
-
 
 app.listen(
     PORT,
