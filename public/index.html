@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            🤖
+        </div>
+
+        <div class="header-text">
+            <h1>AI Study Assistant</h1>
+            <p>Belajar lebih mudah dengan Gemini AI</p>
+        </div>
+
+    </header>
+
+
+    <!-- Chat -->
+    <div id="chatBox" class="chat-box"></div>
+
+
+    <!-- Input -->
+    <div class="input-area">
+
+        <!-- Menu Upload -->
+        <div class="upload-menu">
+
+            <button
+                id="uploadBtn"
+                class="upload-main"
+                type="button">
+                +
+            </button>
+
+
+            <div
+                id="uploadOptions"
+                class="upload-options">
+
+                <button
+                    type="button"
+                    onclick="document.getElementById('fileInput').click()">
+                    📄 Upload File
+                </button>
+
+                <button
+                    type="button"
+                    onclick="document.getElementById('imageInput').click()">
+                    🖼️ Upload Gambar
+                </button>
+
+                <button
+                    type="button"
+                    onclick="document.getElementById('audioInput').click()">
+                    🎵 Upload Audio
+                </button>
+
+            </div>
+
+
+            <!-- File -->
+            <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.txt"
+                hidden>
+
+
+            <!-- Gambar -->
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                hidden>
+
+
+            <!-- Audio -->
+            <input
+                type="file"
+                id="audioInput"
+                accept="audio/*"
+                hidden>
+
+        </div>
+
+
+        <!-- Input Pertanyaan -->
+        <input
+            type="text"
+            id="message"
+            placeholder="Ketik pertanyaan..."
+            autocomplete="off">
+
+
+        <!-- Tombol Kirim -->
+        <button
+            type="button"
+            onclick="sendMessage()"
+            class="send-btn">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

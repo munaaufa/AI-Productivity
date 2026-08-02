@@ -1,0 +1,707 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    background: #eef3f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+    padding: 20px;
+}
+
+
+/* =========================
+   APP
+========================= */
+
+.app {
+    width: 900px;
+    max-width: 100%;
+
+    height: 90vh;
+
+    background: white;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #243B6B,
+        #4A6FA5
+    );
+
+    color: white;
+
+    padding: 22px 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+/* Logo */
+
+.logo {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: white;
+    color: #243B6B;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    flex-shrink: 0;
+}
+
+
+/* Header text */
+
+.header-text {
+    flex: 1;
+}
+
+.header-text h1 {
+    font-size: 28px;
+}
+
+.header-text p {
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+
+/* =========================
+   CHAT AREA
+========================= */
+
+.chat-box {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: #f7f9fc;
+}
+
+
+/* Scrollbar */
+
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #b8c7dd;
+    border-radius: 20px;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    display: flex;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+
+    animation: show 0.3s ease;
+}
+
+
+@keyframes show {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   AVATAR
+   Disembunyikan karena
+   avatar sudah dihapus dari JS
+========================= */
+
+.avatar {
+    display: none;
+}
+
+.ai-avatar,
+.user-avatar {
+    display: none;
+}
+
+
+/* =========================
+   CHAT BUBBLE
+========================= */
+
+.user,
+.bot {
+    max-width: 75%;
+
+    padding: 16px 18px;
+
+    border-radius: 20px;
+
+    line-height: 1.7;
+
+    word-break: break-word;
+}
+
+
+/* Pesan user */
+
+.user {
+    background: #243B6B;
+
+    color: white;
+
+    margin-left: auto;
+
+    border-bottom-right-radius: 5px;
+}
+
+
+/* Pesan AI */
+
+.bot {
+    background: white;
+
+    border: 1px solid #d9e2ec;
+
+    border-bottom-left-radius: 5px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================
+   MARKDOWN
+========================= */
+
+.bot p {
+    margin-bottom: 12px;
+}
+
+.bot ul,
+.bot ol {
+    padding-left: 25px;
+}
+
+.bot code {
+    background: #edf3fa;
+
+    padding: 3px 7px;
+
+    border-radius: 6px;
+}
+
+.bot pre {
+    background: #172033;
+
+    color: white;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    overflow: auto;
+
+    margin-top: 10px;
+}
+
+
+/* =========================
+   TIME
+   Disembunyikan
+========================= */
+
+.time {
+    display: none;
+}
+
+
+/* =========================
+   TYPING
+========================= */
+
+.typing {
+    display: flex;
+
+    gap: 5px;
+
+    align-items: center;
+}
+
+
+.typing span {
+    width: 8px;
+    height: 8px;
+
+    background: #4A6FA5;
+
+    border-radius: 50%;
+
+    animation: bounce 0.8s infinite;
+}
+
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+
+@keyframes bounce {
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+}
+
+
+/* =========================
+   INPUT AREA
+========================= */
+
+.input-area {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 20px;
+
+    background: white;
+
+    border-top: 1px solid #eee;
+}
+
+
+/* =========================
+   INPUT TEXT
+========================= */
+
+.input-area input[type="text"] {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 55px;
+
+    border: none;
+
+    outline: none;
+
+    background: #f1f4f8;
+
+    padding: 16px 20px;
+
+    border-radius: 20px;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   TOMBOL KIRIM
+========================= */
+
+.send-btn {
+    width: 55px !important;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    background: #243B6B;
+
+    color: white;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    font-size: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+
+.send-btn:hover {
+    background: #172033;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   MENU UPLOAD
+========================= */
+
+.upload-menu {
+    position: relative;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+/* Tombol + */
+
+.upload-main {
+    width: 55px !important;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #243B6B;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+
+.upload-main:hover {
+    background: #172033;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================
+   MENU UPLOAD OPTIONS
+========================= */
+
+.upload-options {
+    position: absolute;
+
+    bottom: 65px;
+
+    left: 0;
+
+    width: 190px;
+
+    display: none;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 8px;
+
+    background: white;
+
+    border: 1px solid #e1e6ed;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+}
+
+
+/* Saat menu aktif */
+
+.upload-options.show {
+    display: flex;
+}
+
+
+/* Tombol upload */
+
+.upload-options button {
+    width: 100% !important;
+
+    height: auto;
+
+    padding: 11px 13px;
+
+    border: none;
+
+    background: white;
+
+    color: #243B6B;
+
+    border-radius: 9px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    display: block;
+
+    transition: 0.2s;
+}
+
+
+.upload-options button:hover {
+    background: #eef3f9;
+
+    transform: none;
+}
+
+
+/* =========================
+   HIDDEN FILE INPUT
+========================= */
+
+input[type="file"] {
+    display: none;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+
+    .app {
+        width: 100%;
+
+        height: 95vh;
+
+        border-radius: 18px;
+    }
+
+
+    .header {
+        padding: 18px;
+
+        gap: 12px;
+    }
+
+
+    .logo {
+        width: 50px;
+        height: 50px;
+
+        font-size: 26px;
+    }
+
+
+    .header-text h1 {
+        font-size: 21px;
+    }
+
+
+    .header-text p {
+        font-size: 13px;
+    }
+
+
+    .chat-box {
+        padding: 20px 15px;
+    }
+
+
+    .user,
+    .bot {
+        max-width: 90%;
+
+        padding: 13px 15px;
+    }
+
+
+    .input-area {
+        padding: 12px;
+
+        gap: 8px;
+    }
+
+
+    .input-area input[type="text"] {
+        height: 48px;
+
+        padding: 12px 15px;
+
+        font-size: 14px;
+    }
+
+
+    .upload-main {
+        width: 48px !important;
+        height: 48px;
+    }
+
+
+    .send-btn {
+        width: 48px !important;
+        height: 48px;
+    }
+
+
+    .upload-options {
+        bottom: 58px;
+
+        left: 0;
+
+        width: 175px;
+    }
+
+}
+
+
+/* =========================
+   MOBILE KECIL
+========================= */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: 15px;
+    }
+
+
+    .logo {
+        width: 45px;
+        height: 45px;
+
+        font-size: 23px;
+    }
+
+
+    .header-text h1 {
+        font-size: 18px;
+    }
+
+
+    .header-text p {
+        font-size: 11px;
+    }
+
+
+    .chat-box {
+        padding: 15px 10px;
+    }
+
+
+    .user,
+    .bot {
+        max-width: 92%;
+
+        font-size: 14px;
+
+        padding: 12px 14px;
+    }
+
+
+    .input-area {
+        padding: 10px;
+
+        gap: 6px;
+    }
+
+
+    .input-area input[type="text"] {
+        height: 45px;
+
+        font-size: 13px;
+
+        padding: 10px 13px;
+    }
+
+
+    .upload-main {
+        width: 45px !important;
+        height: 45px;
+
+        font-size: 24px;
+    }
+
+
+    .send-btn {
+        width: 45px !important;
+        height: 45px;
+
+        font-size: 18px;
+    }
+
+}
